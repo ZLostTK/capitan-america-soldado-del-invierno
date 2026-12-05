@@ -14,7 +14,11 @@ import { onMounted, onUnmounted, ref } from 'vue'
    Se conserva la diapositiva al cambiar de idioma usando el hash. */
 const base = import.meta.env.BASE_URL || '/'
 const isDev = import.meta.env.DEV
-const isEs = base.includes('/es/')
+/* En producción cada idioma tiene su base (/ y /es/).
+   En desarrollo el servidor español corre en el puerto 3031. */
+const isEs = isDev
+  ? (typeof window !== 'undefined' && window.location.port === '3031')
+  : base.includes('/es/')
 const root = isEs ? base.replace(/es\/$/, '') : base
 
 const hash = ref('')

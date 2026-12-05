@@ -7,7 +7,7 @@
     "dev": "slidev --open",
     "dev:es": "slidev slides.es.md --open",
     "build": "slidev build",
-    "build:pages": "npm run build:pages:en && npm run build:pages:es",
+    "build:pages": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && npm run build:pages:en && npm run build:pages:es",
     "build:pages:en": "slidev build --base /capitan-america-soldado-del-invierno/ --router-mode hash",
     "build:pages:es": "slidev build slides.es.md --base /capitan-america-soldado-del-invierno/es/ --router-mode hash -o dist/es",
     "shots": "node tools/capture.js",

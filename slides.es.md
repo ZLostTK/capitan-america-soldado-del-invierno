@@ -16,7 +16,7 @@ fonts:
 ---
 
 <div class="cover">
-  <Pic class="cover-img" src="img/cover.jpg" alt="Capitán América con su escudo en medio de una batalla" />
+  <Pic class="cover-img" src="img/cover-ws.jpg" alt="Capitán América y el Soldado del Invierno" />
   <div class="cover-shade"></div>
   <svg class="cover-star" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
     <path d="M50 4 61.8 35.6 95.6 37.1 69.2 58.4 78.2 90.9 50 71.6 21.8 90.9 30.8 58.4 4.4 37.1 38.2 35.6Z" />
@@ -74,8 +74,8 @@ layout: default
       </dl>
     </div>
     <div class="figure stretch col col-45">
-      <Pic src="img/batalla.jpg" alt="Ciudad en llamas durante una batalla nocturna" />
-      <div class="cap">El mundo que Steve encuentra al despertar</div>
+      <Pic src="img/triskelion.jpg" alt="El Triskelion de S.H.I.E.L.D." />
+      <div class="cap">S.H.I.E.L.D., la agencia para la que trabaja Steve</div>
     </div>
   </div>
 
@@ -112,8 +112,8 @@ layout: default
       <p class="body mt8">Por eso va al museo, visita a Peggy y no encaja en las reuniones de SHIELD: está buscando su lugar.</p>
     </div>
     <div class="figure stretch col col-45">
-      <Pic src="img/steve-nouniforme.jpg" alt="Steve Rogers sin uniforme, en el presente" />
-      <div class="cap">Steve Rogers fuera del uniforme: el hombre fuera de su época</div>
+      <Pic src="img/steve-peggy.jpg" alt="Steve Rogers con Peggy Carter" />
+      <div class="cap">Steve Rogers con Peggy Carter</div>
     </div>
   </div>
 
@@ -185,7 +185,7 @@ layout: default
       </div>
     </div>
     <div class="figure stretch col col-45">
-      <Pic src="img/superman-hielo.jpg" alt="Superman visto de espaldas frente a montañas nevadas" />
+      <SlideMedia src="media/s5-contraste.mp4" :muted="true" :loop="true" />
       <div class="cap">El otro camino: el héroe que no llega a conectar</div>
     </div>
   </div>
@@ -212,7 +212,8 @@ layout: default
 
   <div class="area">
     <div class="figure col col-45">
-      <Pic src="img/dossier.jpg" alt="Expediente del Steve Rogers anterior al suero: 95 libras, 5 pies 4 pulgadas" />
+      <div v-click style="height:0;overflow:hidden" aria-hidden="true"></div>
+      <ClickVideo img="img/dossier.jpg" src="media/s6-click.mp4" :at="1" alt="Expediente del Steve Rogers anterior al suero: 95 libras, 5 pies 4 pulgadas" />
       <div class="cap">Pre-serum: 95 lbs · 5'4" — Steve no nació con poder</div>
     </div>
     <div class="col col-55 stack gap16">
@@ -241,8 +242,8 @@ layout: default
 ---
 
 <div class="quote-slide">
-  <Pic class="bg" src="img/steve-joven.jpg" alt="Steve Rogers joven antes del suero" />
-  <div class="veil"></div>
+  <SlideMedia src="media/s7-bg.mp4" :bg="true" :muted="false" :loop="false" style="filter:brightness(0.78) saturate(1.05);" />
+  <div class="veil" style="background: linear-gradient(180deg, rgba(4,7,12,0.25), rgba(4,7,12,0.45));"></div>
   <span class="eyebrow" style="position: absolute; top: 48px; left: 96px; z-index: 4;"><b>07</b> · La frase que define al personaje</span>
   <span class="who" style="position: absolute; top: 48px; right: 96px; z-index: 4;"><span class="dot"></span>Habla: Jennyfer</span>
   <svg class="quote-orn" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 4 61.8 35.6 95.6 37.1 69.2 58.4 78.2 90.9 50 71.6 21.8 90.9 30.8 58.4 4.4 37.1 38.2 35.6Z"/></svg>
@@ -288,7 +289,7 @@ layout: default
       </div>
     </div>
     <div class="figure col col-40">
-      <Pic src="img/gym.jpg" alt="Steve Rogers entrenando con un saco de boxeo" />
+      <SlideMedia src="media/s8-gym.mp4" :muted="true" :loop="true" />
       <div class="cap">Steve entrena: su rutina fuera del uniforme</div>
     </div>
   </div>
@@ -316,8 +317,8 @@ transition: side | side-right
 
   <div class="area media">
     <div v-click class="figure cine">
-      <ClipVideo src="media/pelea.mp4" poster="img/pelea.jpg" :still="12" :at="1" label="Vista previa · clic para reproducir" ended-label="Ver otra vez" />
-      <span class="clip-flag"><span class="rec"></span>La pelea · 0:16–1:04 · con audio</span>
+      <ClipVideo src="media/s9-intro.mp4" poster="img/pelea.jpg" :still="7" :at="1" label="Vista previa · clic para reproducir" ended-label="Ver otra vez" />
+      <span class="clip-flag"><span class="rec"></span>La pelea · con audio</span>
       <div class="cap">Bucky contra Steve en el helicarrier: la pelea completa</div>
     </div>
     <div class="col stack gap16">
@@ -384,6 +385,7 @@ layout: default
 <div class="quote-slide">
   <Pic class="bg" src="img/sam.jpg" alt="Steve Rogers y Sam Wilson conversando" />
   <div class="veil"></div>
+  <SlideMedia src="media/s11-voice.m4a" :audio-only="true" :loop="false" />
   <span class="eyebrow" style="position: absolute; top: 48px; left: 96px; z-index: 4;"><b>11</b> · El mensaje</span>
   <span class="who" style="position: absolute; top: 48px; right: 96px; z-index: 4;"><span class="dot"></span>Habla: Alexander</span>
   <svg class="quote-orn" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 4 61.8 35.6 95.6 37.1 69.2 58.4 78.2 90.9 50 71.6 21.8 90.9 30.8 58.4 4.4 37.1 38.2 35.6Z"/></svg>
@@ -407,7 +409,9 @@ Alexander (11). Y esta es la respuesta de la película. ¿Cómo cambias al mundo
 layout: default
 ---
 
-<div class="slide">
+<div class="slide has-bg-video">
+  <SlideMedia src="media/s12-13-bg.mp4" :bg="true" :muted="true" :loop="true" />
+  <div class="bg-veil"></div>
   <div class="top">
     <span class="eyebrow"><b>12</b> · El otro camino</span>
     <span class="who"><span class="dot"></span>Habla: Alexander</span>
@@ -445,7 +449,9 @@ Alexander (12). Ahora el otro camino, porque el contraste explica por qué Steve
 layout: default
 ---
 
-<div class="slide">
+<div class="slide has-bg-video">
+  <SlideMedia src="media/s12-13-bg.mp4" :bg="true" :muted="true" :loop="true" />
+  <div class="bg-veil"></div>
   <div class="top">
     <span class="eyebrow"><b>13</b> · La conclusión</span>
     <span class="who alt"><span class="dot"></span>Habla: Jennyfer</span>

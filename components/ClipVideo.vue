@@ -22,8 +22,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
-import { onSlideEnter, onSlideLeave, useSlideContext } from '@slidev/client'
+import { computed, ref, watch, onMounted } from 'vue'
+import { onSlideEnter, onSlideLeave, useIsSlideActive, useSlideContext } from '@slidev/client'
 
 const props = withDefaults(
   defineProps<{
@@ -51,6 +51,7 @@ const paused = ref(true)
 const ended = ref(false)
 const { $clicks } = useSlideContext()
 
+const active = useIsSlideActive()
 const showPreview = computed(() => paused.value || ended.value)
 
 /* Antepone la base del build (/repo/ en GitHub Pages, / en desarrollo). */
@@ -72,7 +73,7 @@ function onPause() {
 function armGestureRetry() {
   const retry = () => {
     const v = el.value
-    if (v && v.paused && !v.ended) v.play().catch(() => {})
+    if (v && v.paused && !v.ended && active.value) v.play().catch(() => {})
   }
   window.addEventListener('pointerdown', retry, { once: true })
   window.addEventListener('keydown', retry, { once: true })
@@ -80,7 +81,7 @@ function armGestureRetry() {
 
 async function playFromStart() {
   const v = el.value
-  if (!v) return
+  if (!v || !active.value) return
   v.currentTime = 0
   try {
     await v.play()
@@ -97,8 +98,13 @@ function revealed() {
 /* Se reproduce justo cuando el v-click del video se activa
    (y no antes: antes se ve la vista previa). */
 watch($clicks, (now, before) => {
+  if (!active.value) return
   if (now >= props.at && before < props.at)
     playFromStart()
+})
+
+onMounted(() => {
+  if (active.value && revealed()) playFromStart()
 })
 
 onSlideEnter(() => {
@@ -110,6 +116,17 @@ onSlideEnter(() => {
 
 onSlideLeave(() => {
   el.value?.pause()
+})
+
+watch(active, (yes) => {
+  const v = el.value
+  if (!v) return
+  if (yes) {
+    if (revealed()) playFromStart()
+  }
+  else {
+    v.pause()
+  }
 })
 
 function onEnded() {

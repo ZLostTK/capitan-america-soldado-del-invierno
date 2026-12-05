@@ -395,7 +395,8 @@
   min-width: 0;
 }
 
-.figure img {
+.figure img,
+.figure video {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -406,7 +407,8 @@
   box-shadow: 0 26px 60px -30px rgba(0, 0, 0, 0.9);
 }
 
-.figure.tall img {
+.figure.tall img,
+.figure.tall video {
   aspect-ratio: 4 / 5;
   object-position: center 30%;
 }
@@ -724,6 +726,11 @@
 
 .foot-note .who { border: none; background: none; padding: 0; }
 
+/* ---------- Background video on normal slides ---------- */
+.slide.has-bg-video { position: relative; overflow: hidden; }
+.slide.has-bg-video > :not(.slide-media):not(.bg-veil) { position: relative; z-index: 2; }
+.slide.has-bg-video > .bg-veil { position: absolute; inset: 0; background: rgba(6,10,17,0.74); z-index: 1; }
+
 /* ---------- Closing ---------- */
 .closing {
   position: relative;
@@ -855,7 +862,8 @@
   min-height: 0;
 }
 
-.figure.stretch img {
+.figure.stretch img,
+.figure.stretch video {
   flex: 1 1 auto;
   min-height: 0;
   height: 100%;

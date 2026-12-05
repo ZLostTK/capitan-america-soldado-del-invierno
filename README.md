@@ -1,5 +1,7 @@
 # Capitán América y el Soldado del Invierno — el héroe que inspira
 
+**Sitio en vivo:** https://zlosttk.github.io/capitan-america-soldado-del-invierno/
+
 Presentación corta para dos expositores (**Alexander** y **Jennyfer**) sobre la película *Capitán América y el Soldado del Invierno* (Marvel Studios, 2014).
 
 El análisis sigue las ideas del video de **ComicsYotros Pormenores**, «CAPITÁN AMÉRICA FUE TODO lo que NUNCA HIZO SUPERMAN en el DCEU» (https://www.youtube.com/watch?v=47RBVpFWGf4), pero la exposición habla **de la película**: su protagonista, su conflicto, su villano y su mensaje. Del video se incluyen dos **fragmentos de la película con audio** en las diapositivas 9 y 10.
@@ -81,7 +83,8 @@ Ambos están recortados del video https://www.youtube.com/watch?v=Z2_y5GHLrkg, s
 ## Uso
 
 ```bash
-npm run dev     # servidor de desarrollo (http://localhost:3030)
+npm run dev         # servidor de desarrollo (http://localhost:3030)
+npm run build:pages # build para GitHub Pages (base /capitan-america-soldado-del-invierno/)
 npm run build   # build de producción en dist/
 npm run pdf     # regenera capturas + PDF
 npm run audit   # comprueba desbordes de contenido

@@ -14,7 +14,8 @@
     "shots:es": "env PORT=3031 OUT=assets-es node tools/capture.js",
     "pdf": "npm run shots && python3 tools/make-pdf.py assets Captain-America-The-Winter-Soldier.pdf",
     "pdf:es": "npm run shots:es && python3 tools/make-pdf.py assets-es Capitan-America-y-el-Soldado-del-Invierno.pdf",
-    "audit": "node tools/audit.js"
+    "audit": "node tools/audit.js",
+    "dev:all": "node tools/dev-all.js"
   },
   "dependencies": {
     "@slidev/cli": "^53.2.1"

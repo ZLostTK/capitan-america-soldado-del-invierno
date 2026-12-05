@@ -19,6 +19,8 @@ The analysis follows the ideas of the video by **ComicsYotros Pormenores**, «CA
 
 The pill at the top centre (`global-top.vue`) switches between them and keeps the current slide through the URL hash. Each language is a separate build with its own `--base`, so both are static and instant.
 
+The switch is handled in JavaScript (`@click.prevent.stop` + `location.assign`) because Slidev uses mouse clicks to advance slides and otherwise cancels the link navigation. In development the pill points to the two dev servers (3030 / 3031), so run `npm run dev:all` to use it.
+
 ## Slides (14) and who speaks
 
 | # | Slide | Speaker |
@@ -86,6 +88,7 @@ Cut with `crop=1280:532:0:94` (letterbox removed), H.264 video and **AAC audio**
 ## Usage
 
 ```bash
+npm run dev:all     # both decks       → EN http://localhost:3030 · ES http://localhost:3031
 npm run dev         # English deck     → http://localhost:3030
 npm run dev:es      # Spanish deck     → http://localhost:3031
 npm run build:pages # builds both decks into dist/ (EN at /, ES at /es/)
@@ -114,5 +117,7 @@ Presentación bilingüe (inglés por defecto, español en `/es/`) sobre *Capitá
 
 - **EN:** https://zlosttk.github.io/capitan-america-soldado-del-invierno/
 - **ES:** https://zlosttk.github.io/capitan-america-soldado-del-invierno/es/
+
+El selector EN / ES está arriba al centro y conserva la diapositiva. En local, `npm run dev:all` levanta los dos idiomas (3030 / 3031).
 
 El contenido sigue el análisis del video de **ComicsYotros Pormenores**, pero habla de la película. Incluye dos fragmentos con audio original (0:16–1:04 y 1:06–1:36) que se reproducen al avanzar en las diapositivas 9 y 10. Todo el contenido entra con un *fade in* de 0,9 s; solo los videos usan click. El selector EN / ES está en la parte superior central y conserva la diapositiva.

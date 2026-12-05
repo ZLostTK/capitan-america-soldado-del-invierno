@@ -28,7 +28,7 @@ The switch is handled in JavaScript (`@click.prevent.stop` + `location.assign`) 
 | 1 | Cover | Both |
 | 2 | The film: premise and fact sheet | Alexander |
 | 3 | A man out of his time | Jennyfer |
-| 4 | The enemy is inside (SHIELD / HYDRA) | Jennyfer |
+| 4 | The enemy is inside (SHIELD / HYDRA) · **film clip** | Jennyfer |
 | 5 | Two ways to write a hero | Alexander |
 | 6 | The hero doesn't come out of a bottle | Jennyfer |
 | 7 | «Not a perfect soldier, but a good man» | Jennyfer |
@@ -46,10 +46,11 @@ Every slide carries a **«Speaker: …»** chip and **speaker notes** with the s
 
 | File | Cut | Content |
 | --- | --- | --- |
+| `public/media/triskelion.mp4` | **1:52 – 2:05** (12.5 s) | Fury and Steve at the Triskelion: «SHIELD takes the world as it is». |
 | `public/media/pelea.mp4` | **0:16 – 1:04** (48 s) | Bucky vs Steve on the helicarrier. |
 | `public/media/eres-mi-mision.mp4` | **1:06 – 1:36** (30 s) | «You're my mission». «Then finish it». «'Cause I'm with you 'til the end of the line». |
 
-Cut with `crop=1280:532:0:94` (letterbox removed), H.264 video and **AAC audio**. Behaviour (`components/ClipVideo.vue`):
+Cut with `crop` to the picture (letterbox and the source's corner watermark removed), H.264 video and **AAC audio**. The three clips have the same 1280 × 532 frame. Behaviour (`components/ClipVideo.vue`):
 
 - No visible controls, big on the canvas (≈942 × 393 px on a 1600 × 900 canvas).
 - **A preview comes first**: the clip shows its own poster with a play button and a «Preview · click to play» pill. It stays paused until you advance.
@@ -60,7 +61,7 @@ Cut with `crop=1280:532:0:94` (letterbox removed), H.264 video and **AAC audio**
 ## Entrance and clicks
 
 - **Everything appears at once with a fade-in** (0.9 s, 18 px rise, 0.1 s delay; `@keyframes contentFadeIn` in `style.css`). No step-by-step reveals in text, cards or images.
-- **Only the two videos use a click**: on slides 9 and 10 the player is inside a `v-click`, hidden and paused until you advance.
+- **Only the three videos use a click**: on slides 4, 9 and 10 the player is inside a `v-click`, paused on its preview until you advance.
 
 ## Transitions
 
@@ -121,4 +122,4 @@ Presentación bilingüe (inglés por defecto, español en `/es/`) sobre *Capitá
 
 El selector EN / ES está arriba al centro y conserva la diapositiva. En local, `npm run dev:all` levanta los dos idiomas (3030 / 3031).
 
-El contenido sigue el análisis del video de **ComicsYotros Pormenores**, pero habla de la película. Incluye dos fragmentos con audio original (0:16–1:04 y 1:06–1:36): en las diapositivas 9 y 10 primero se ve una **vista previa con botón de play** y, al avanzar, se reproducen con su audio. Todo el contenido entra con un *fade in* de 0,9 s; solo los videos usan click. El selector EN / ES está en la parte superior central y conserva la diapositiva.
+El contenido sigue el análisis del video de **ComicsYotros Pormenores**, pero habla de la película. Incluye tres fragmentos con audio original (1:52–2:05, 0:16–1:04 y 1:06–1:36): en las diapositivas 4, 9 y 10 primero se ve una **vista previa con botón de play** y, al avanzar, se reproducen con su audio. Todo el contenido entra con un *fade in* de 0,9 s; solo los videos usan click. El selector EN / ES está en la parte superior central y conserva la diapositiva.

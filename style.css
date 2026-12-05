@@ -934,26 +934,10 @@
 
 .foot-note { color: #93A2B3; font-size: 11px; }
 
-/* ---------- Video fragments ---------- */
-.figure video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 3px;
-  background: #000;
-  filter: saturate(1.03) contrast(1.02) brightness(1.04);
-  box-shadow: 0 26px 60px -30px rgba(0, 0, 0, 0.9);
-}
+/* ---------- Fragmentos de video ---------- */
+.figure.cine { align-self: center; }
 
-.figure.stretch video {
-  flex: 1 1 auto;
-  min-height: 0;
-  aspect-ratio: auto;
-}
-
+/* Etiqueta sobre el clip (tiempo y audio) */
 .clip-flag {
   position: absolute;
   top: 12px;
@@ -964,14 +948,14 @@
   gap: 7px;
   padding: 5px 11px;
   border-radius: 999px;
-  background: rgba(5, 8, 14, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(5, 8, 14, 0.72);
+  backdrop-filter: blur(3px);
   font-family: var(--font-mono);
   font-size: 9.5px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #E3EAF2;
-  backdrop-filter: blur(3px);
 }
 
 .clip-flag .rec {
@@ -979,12 +963,22 @@
   height: 6px;
   border-radius: 50%;
   background: var(--red-soft);
-  animation: pulse 1.8s ease-in-out infinite;
+  animation: clipPulse 1.8s ease-in-out infinite;
 }
 
-@keyframes pulse {
+@keyframes clipPulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.35; }
+}
+
+/* La vista previa del clip se ve antes del click; el click solo lo reproduce */
+.figure.cine.slidev-vclick-hidden,
+.figure.cine.slidev-vclick-target.slidev-vclick-hidden {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  pointer-events: auto !important;
+  user-select: auto !important;
 }
 
 /* ---------- Data list (ficha) ---------- */
@@ -1021,14 +1015,6 @@
   text-align: right;
 }
 
-/* ---------- Fragmentos cinematográficos (2.40:1) ---------- */
-.figure.cine { align-self: center; }
-
-.figure.cine video {
-  aspect-ratio: 2.4 / 1;
-  height: auto;
-  object-fit: cover;
-}
 
 /* ---------- Videos grandes (diapositivas 9 y 10) ---------- */
 .area.media { gap: 34px; }

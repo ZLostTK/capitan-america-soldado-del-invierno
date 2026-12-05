@@ -52,7 +52,8 @@ Every slide carries a **«Speaker: …»** chip and **speaker notes** with the s
 Cut with `crop=1280:532:0:94` (letterbox removed), H.264 video and **AAC audio**. Behaviour (`components/ClipVideo.vue`):
 
 - No visible controls, big on the canvas (≈942 × 393 px on a 1600 × 900 canvas).
-- Each clip sits inside a `v-click`: it appears and **starts playing on that click** (the only click on the slide), with the film's own audio.
+- **A preview comes first**: the clip shows its own poster with a play button and a «Preview · click to play» pill. It stays paused until you advance.
+- Each clip sits inside a `v-click`: the **first click starts playback** with the film's own audio; when it ends the preview returns with «Watch again».
 - It pauses when you leave the slide and **stops on the last frame** when it ends (no loop).
 - Clicking the video pauses or resumes it. If the browser blocks autoplay with sound, the next click or key starts it.
 
@@ -120,4 +121,4 @@ Presentación bilingüe (inglés por defecto, español en `/es/`) sobre *Capitá
 
 El selector EN / ES está arriba al centro y conserva la diapositiva. En local, `npm run dev:all` levanta los dos idiomas (3030 / 3031).
 
-El contenido sigue el análisis del video de **ComicsYotros Pormenores**, pero habla de la película. Incluye dos fragmentos con audio original (0:16–1:04 y 1:06–1:36) que se reproducen al avanzar en las diapositivas 9 y 10. Todo el contenido entra con un *fade in* de 0,9 s; solo los videos usan click. El selector EN / ES está en la parte superior central y conserva la diapositiva.
+El contenido sigue el análisis del video de **ComicsYotros Pormenores**, pero habla de la película. Incluye dos fragmentos con audio original (0:16–1:04 y 1:06–1:36): en las diapositivas 9 y 10 primero se ve una **vista previa con botón de play** y, al avanzar, se reproducen con su audio. Todo el contenido entra con un *fade in* de 0,9 s; solo los videos usan click. El selector EN / ES está en la parte superior central y conserva la diapositiva.

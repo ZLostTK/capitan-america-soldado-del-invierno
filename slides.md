@@ -316,7 +316,7 @@ transition: side | side-right
 
   <div class="area media">
     <div v-click class="figure cine">
-      <ClipVideo src="media/pelea.mp4" poster="img/pelea.jpg" :still="12" :at="1" />
+      <ClipVideo src="media/pelea.mp4" poster="img/pelea.jpg" :still="12" :at="1" label="Preview · click to play" ended-label="Watch again" />
       <span class="clip-flag"><span class="rec"></span>The fight · 0:16–1:04 · with sound</span>
       <div class="cap">Bucky against Steve on the helicarrier: the full fight</div>
     </div>
@@ -352,7 +352,7 @@ transition: side | side-right
 
   <div class="area media">
     <div v-click class="figure cine">
-      <ClipVideo src="media/eres-mi-mision.mp4" poster="img/eres-mi-mision.jpg" :still="24.5" :at="1" />
+      <ClipVideo src="media/eres-mi-mision.mp4" poster="img/eres-mi-mision.jpg" :still="24.5" :at="1" label="Preview · click to play" ended-label="Watch again" />
       <span class="clip-flag"><span class="rec"></span>The dialogue · 1:06–1:36 · with sound</span>
       <div class="cap">«You're my mission»: the scene with its original audio</div>
     </div>

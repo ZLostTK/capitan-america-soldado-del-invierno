@@ -137,20 +137,20 @@ layout: default
     <span class="who alt"><span class="dot"></span>Habla: Jennyfer</span>
   </div>
 
-  <div class="area">
-    <div class="figure stretch col col-45">
-      <Pic src="img/helicarrier.jpg" alt="Steve Rogers y Nick Fury en el puente del Helicarrier" />
+  <div class="area media">
+    <div v-click class="figure cine">
+      <ClipVideo src="media/triskelion.mp4" poster="img/triskelion.jpg" :still="7.5" :at="1" label="Vista previa · clic para reproducir" ended-label="Ver otra vez" />
+      <span class="clip-flag"><span class="rec"></span>La escena · 1:52–2:05 · con audio</span>
       <div class="cap">Fury y Steve: la institución contra los principios</div>
     </div>
-    <div class="col col-55 stack gap16">
+    <div class="col stack gap16">
       <div class="kicker"><span class="bar"></span><span>El enemigo está dentro</span></div>
       <h2 class="t-lg">HYDRA no es una amenaza externa:<br />es el sistema.</h2>
-      <p class="body">La película convierte a SHIELD en el campo de batalla: un proyecto de vigilancia total, los helicarriers, y una verdad incómoda —<b>el enemigo lleva décadas adentro</b>, decidiendo por todos.</p>
+      <p class="body">La película convierte a SHIELD en el campo de batalla: un proyecto de vigilancia total, los helicarriers, y una verdad incómoda —<b>el enemigo lleva décadas adentro</b>, decidiendo por todos. La respuesta de Steve no es un discurso: negarse a firmar.</p>
       <div class="panel flat">
-        <p class="big-quote" style="font-size: 25px; font-weight: 300;">«SHIELD acepta el mundo como es, no como quisiera que fuera… ya va siendo tiempo de que empieces a hacer lo mismo.»</p>
+        <p class="big-quote" style="font-size: 22px; font-weight: 300;">«SHIELD acepta el mundo como es… ya va siendo tiempo de que empieces a hacer lo mismo.»</p>
         <div class="attrib">Nick Fury a Steve Rogers</div>
       </div>
-      <p class="body">La respuesta de Steve no es un discurso: es negarse a firmar. Si el mundo es así, alguien tiene que ser la excepción.</p>
     </div>
   </div>
 

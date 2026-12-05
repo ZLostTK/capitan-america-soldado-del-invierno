@@ -137,20 +137,20 @@ layout: default
     <span class="who alt"><span class="dot"></span>Speaker: Jennyfer</span>
   </div>
 
-  <div class="area">
-    <div class="figure stretch col col-45">
-      <Pic src="img/helicarrier.jpg" alt="Steve Rogers and Nick Fury on the Helicarrier bridge" />
+  <div class="area media">
+    <div v-click class="figure cine">
+      <ClipVideo src="media/triskelion.mp4" poster="img/triskelion.jpg" :still="7.5" :at="1" label="Preview · click to play" ended-label="Watch again" />
+      <span class="clip-flag"><span class="rec"></span>The scene · 1:52–2:05 · with sound</span>
       <div class="cap">Fury and Steve: the institution against principle</div>
     </div>
-    <div class="col col-55 stack gap16">
+    <div class="col stack gap16">
       <div class="kicker"><span class="bar"></span><span>The enemy is inside</span></div>
       <h2 class="t-lg">HYDRA isn't an outside threat:<br />it's the system.</h2>
-      <p class="body">The film turns SHIELD into a battlefield: total surveillance, the helicarriers, and one uncomfortable truth —<b>the enemy has been inside for decades</b>, deciding for everyone.</p>
+      <p class="body">The film turns SHIELD into a battlefield: total surveillance, the helicarriers, and one uncomfortable truth —<b>the enemy has been inside for decades</b>, deciding for everyone. Steve's answer isn't a speech: it's refusing to sign.</p>
       <div class="panel flat">
-        <p class="big-quote" style="font-size: 25px; font-weight: 300;">«SHIELD takes the world as it is, not as we'd like it to be… and it's about time you started doing the same.»</p>
+        <p class="big-quote" style="font-size: 22px; font-weight: 300;">«SHIELD takes the world as it is… and it's about time you started doing the same.»</p>
         <div class="attrib">Nick Fury to Steve Rogers</div>
       </div>
-      <p class="body">Steve's answer isn't a speech: it's refusing to sign. If the world works like that, somebody has to be the exception.</p>
     </div>
   </div>
 

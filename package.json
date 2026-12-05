@@ -1,0 +1,20 @@
+{
+  "name": "capitan-america-soldado-del-invierno",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Presentación: Capitán América y el Soldado del Invierno — el héroe que inspira (basada en el video de ComicsYotros Pormenores)",
+  "scripts": {
+    "dev": "slidev --open",
+    "build": "slidev build",
+    "shots": "node tools/capture.js",
+    "pdf": "npm run shots && python3 tools/make-pdf.py",
+    "audit": "node tools/audit.js",
+    "build:pages": "slidev build --base /capitan-america-soldado-del-invierno/ --router-mode hash"
+  },
+  "dependencies": {
+    "@slidev/cli": "^53.2.1"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}

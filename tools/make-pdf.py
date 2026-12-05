@@ -1,15 +1,19 @@
-"""Genera un PDF a partir de las capturas de assets/shot-*.png."""
+"""Une las capturas de una carpeta en un PDF.
+
+Uso: python3 tools/make-pdf.py [carpeta] [salida.pdf]
+"""
 import glob
+import sys
+
 from PIL import Image
 
-files = sorted(glob.glob('assets/shot-*.png'))
+folder = sys.argv[1] if len(sys.argv) > 1 else 'assets'
+out = sys.argv[2] if len(sys.argv) > 2 else 'presentacion.pdf'
+
+files = sorted(glob.glob(f'{folder}/shot-*.png'))
 if not files:
-    raise SystemExit('No hay capturas. Ejecuta primero: npm run shots')
+    raise SystemExit(f'No hay capturas en {folder}. Ejecuta primero: npm run shots')
+
 imgs = [Image.open(f).convert('RGB') for f in files]
-imgs[0].save(
-    'Capitan-America-y-el-Soldado-del-Invierno.pdf',
-    save_all=True,
-    append_images=imgs[1:],
-    resolution=150.0,
-)
-print(f'PDF generado con {len(imgs)} diapositivas.')
+imgs[0].save(out, save_all=True, append_images=imgs[1:], resolution=150.0)
+print(f'PDF generado con {len(imgs)} diapositivas → {out}')

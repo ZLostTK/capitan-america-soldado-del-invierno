@@ -1,102 +1,118 @@
-# Capitán América y el Soldado del Invierno — el héroe que inspira
+# Captain America: The Winter Soldier — the hero who inspires
 
-**Sitio en vivo:** https://zlosttk.github.io/capitan-america-soldado-del-invierno/
+Bilingual Slidev deck (English default, Spanish available) about the film *Captain America: The Winter Soldier* (Marvel Studios, 2014).
 
-Presentación corta para dos expositores (**Alexander** y **Jennyfer**) sobre la película *Capitán América y el Soldado del Invierno* (Marvel Studios, 2014).
-
-El análisis sigue las ideas del video de **ComicsYotros Pormenores**, «CAPITÁN AMÉRICA FUE TODO lo que NUNCA HIZO SUPERMAN en el DCEU» (https://www.youtube.com/watch?v=47RBVpFWGf4), pero la exposición habla **de la película**: su protagonista, su conflicto, su villano y su mensaje. Del video se incluyen dos **fragmentos de la película con audio** en las diapositivas 9 y 10.
-
-## Idea central
-
-Steve Rogers no se vuelve héroe por el suero, sino por su humanidad: un hombre fuera de su tiempo que, cuando descubre que el enemigo está dentro de su propia agencia, elige seguir siendo él. El contraste con el Superman del DCEU (que se reconstruye a la baja) cierra la presentación.
-
-## Diapositivas (14) y reparto de exposición
-
-| # | Diapositiva | Habla |
-| --- | --- | --- |
-| 1 | Portada | Ambos |
-| 2 | La película: ficha y premisa | Alexander |
-| 3 | Un hombre fuera de su tiempo | Jennyfer |
-| 4 | El enemigo está dentro (SHIELD / HYDRA) | Jennyfer |
-| 5 | Dos formas de escribir a un héroe | Alexander |
-| 6 | El héroe no nace de una botella | Jennyfer |
-| 7 | «No un soldado perfecto, sino un buen hombre» | Jennyfer |
-| 8 | Lo que hace Steve cuando no pelea | Alexander |
-| 9 | Bucky Barnes · **fragmento de la película** | Alexander |
-| 10 | «Eres mi misión» · **fragmento de la película** | Jennyfer |
-| 11 | «El precio de la libertad es alto» | Alexander |
-| 12 | El otro camino: el Superman del DCEU | Alexander |
-| 13 | La conclusión: inspirar vs. rebajar | Jennyfer |
-| 14 | Cierre | Ambos |
-
-Cada diapositiva lleva un chip **«Habla: …»** y **notas del ponente** con el guion sugerido (tecla `P` en el modo presentación o panel de notas).
-
-## Entrada de las diapositivas y clicks
-
-- **Todo el contenido aparece de golpe con un fade in de 0,9 s**: al entrar a cada diapositiva, los bloques (cabecera, texto, tarjetas, figuras y pie) suben 18 px y se funden juntos, con un retardo de 0,1 s para que el efecto se vea después del cambio de diapositiva. La animación es `contentFadeIn` en `style.css`. No hay revelado por pasos en textos, tarjetas ni imágenes.
-- **Solo los dos videos usan un click**: en las diapositivas 9 y 10 el reproductor está dentro de un `v-click`, así que aparece y arranca cuando el ponente pulsa `→` / clic. Antes de eso queda oculto y en pausa.
-
-| # | Diapositiva | Pasos |
-| --- | --- | --- |
-| 1–8, 11–14 | Resto de la presentación | 0 (fade in de todo) |
-| 9 | Bucky Barnes | 1 (revela y reproduce el clip) |
-| 10 | «Eres mi misión» | 1 (revela y reproduce el clip) |
-
-## Fragmentos de video (con audio)
-
-| Archivo | Recorte | Contenido |
-| --- | --- | --- |
-| `public/media/pelea.mp4` | **0:16 – 1:04** (48 s) | La pelea de Bucky contra Steve en el helicarrier. |
-| `public/media/eres-mi-mision.mp4` | **1:06 – 1:36** (30 s) | «Eres mi misión, eres mi misión». «Termina». «Entonces yo siempre estaré a tu lado». |
-
-Ambos están recortados del video https://www.youtube.com/watch?v=Z2_y5GHLrkg, sin barras negras (`crop=1280:532:0:94`), con video H.264 y **audio AAC original**.
-
-**Comportamiento en la presentación** (componente `components/ClipVideo.vue`):
-
-- Sin controles visibles y a tamaño grande (unos 942 × 393 px en el lienzo de 1600 × 900).
-- Cada video está atado a un `v-click`: aparece y **empieza a reproducirse en ese click** (el único de la diapositiva), con el audio original.
-- Se pausa al salir de la diapositiva y **al terminar** queda detenido en el último fotograma (no hay bucle).
-- Un clic sobre el video lo pausa o lo vuelve a reproducir.
-- Si el navegador bloquea el audio automático, el primer clic o tecla lo arranca.
-
-## Transiciones
-
-- **Global:** `slide-left | slide-right` (entra por un lado, sale por el otro; invertido al retroceder).
-- **Diapositivas de video (9 y 10):** transición propia `side` / `side-right` (deslizamiento a pantalla completa con fundido).
-- **Portada y cierre:** `fade`.
-
-## Archivos
-
-| Archivo | Descripción |
+| | |
 | --- | --- |
-| `slides.md` | 14 diapositivas Slidev con notas del ponente. |
-| `style.css` | Sistema visual: tema oscuro cinematográfico, rojo Capitán, estrella, Oswald + Inter + JetBrains Mono. |
-| `components/ClipVideo.vue` | Reproductor sin controles: aparece y suena en su `v-click`, pausa al terminar. |
-| `public/img/` | 14 fotogramas tomados de la película (marca de agua del canal eliminada con `delogo`). |
-| `public/media/` | 2 fragmentos de la película con audio (H.264 + AAC, 1280 × 532). |
-| `Capitan-America-y-el-Soldado-del-Invierno.pdf` | Versión PDF, 14 páginas 16:9 (los videos aparecen como imagen fija). |
-| `assets/shot-*.png` | Capturas de cada diapositiva (se regeneran con `npm run shots`). |
-| `tools/capture.js` | Captura las diapositivas con Playwright + Chromium. |
-| `tools/make-pdf.py` | Une las capturas en el PDF. |
-| `tools/audit.js` | Revisa que ninguna diapositiva desborde el lienzo de 1600 × 900. |
+| **Live (EN)** | https://zlosttk.github.io/capitan-america-soldado-del-invierno/ |
+| **Live (ES)** | https://zlosttk.github.io/capitan-america-soldado-del-invierno/es/ |
+| **Repository** | https://github.com/ZLostTK/capitan-america-soldado-del-invierno |
 
-## Uso
+The analysis follows the ideas of the video by **ComicsYotros Pormenores**, «CAPITÁN AMÉRICA FUE TODO lo que NUNCA HIZO SUPERMAN en el DCEU» (https://www.youtube.com/watch?v=47RBVpFWGf4), but the talk is **about the film**: its hero, its conflict, its villain and its message. Two **film clips with original audio** appear on slides 9 and 10, cut from https://www.youtube.com/watch?v=Z2_y5GHLrkg.
+
+## Two languages, two entries
+
+| File | Language | URL in the build |
+| --- | --- | --- |
+| `slides.md` | English (default) | `/` |
+| `slides.es.md` | Spanish | `/es/` |
+
+The pill at the top centre (`global-top.vue`) switches between them and keeps the current slide through the URL hash. Each language is a separate build with its own `--base`, so both are static and instant.
+
+## Slides (14) and who speaks
+
+| # | Slide | Speaker |
+| --- | --- | --- |
+| 1 | Cover | Both |
+| 2 | The film: premise and fact sheet | Alexander |
+| 3 | A man out of his time | Jennyfer |
+| 4 | The enemy is inside (SHIELD / HYDRA) | Jennyfer |
+| 5 | Two ways to write a hero | Alexander |
+| 6 | The hero doesn't come out of a bottle | Jennyfer |
+| 7 | «Not a perfect soldier, but a good man» | Jennyfer |
+| 8 | What Steve does when he isn't fighting | Alexander |
+| 9 | Bucky Barnes · **film clip** | Alexander |
+| 10 | «You're my mission» · **film clip** | Jennyfer |
+| 11 | «The price of freedom is high» | Alexander |
+| 12 | The other road: the DCEU's Superman | Alexander |
+| 13 | The conclusion: inspire vs. lower | Jennyfer |
+| 14 | Closing | Both |
+
+Every slide carries a **«Speaker: …»** chip and **speaker notes** with the suggested script (press `P` or open presenter mode).
+
+## Clips (with audio)
+
+| File | Cut | Content |
+| --- | --- | --- |
+| `public/media/pelea.mp4` | **0:16 – 1:04** (48 s) | Bucky vs Steve on the helicarrier. |
+| `public/media/eres-mi-mision.mp4` | **1:06 – 1:36** (30 s) | «You're my mission». «Then finish it». «'Cause I'm with you 'til the end of the line». |
+
+Cut with `crop=1280:532:0:94` (letterbox removed), H.264 video and **AAC audio**. Behaviour (`components/ClipVideo.vue`):
+
+- No visible controls, big on the canvas (≈942 × 393 px on a 1600 × 900 canvas).
+- Each clip sits inside a `v-click`: it appears and **starts playing on that click** (the only click on the slide), with the film's own audio.
+- It pauses when you leave the slide and **stops on the last frame** when it ends (no loop).
+- Clicking the video pauses or resumes it. If the browser blocks autoplay with sound, the next click or key starts it.
+
+## Entrance and clicks
+
+- **Everything appears at once with a fade-in** (0.9 s, 18 px rise, 0.1 s delay; `@keyframes contentFadeIn` in `style.css`). No step-by-step reveals in text, cards or images.
+- **Only the two videos use a click**: on slides 9 and 10 the player is inside a `v-click`, hidden and paused until you advance.
+
+## Transitions
+
+- Global: `slide-left | slide-right` (in from one side, out the other; reversed when going back).
+- Video slides (9 and 10): custom `side` / `side-right` (full-width slide with a fade).
+- Cover and closing: `fade`.
+
+## Files
+
+| File | Description |
+| --- | --- |
+| `slides.md` | English deck (14 slides with speaker notes). |
+| `slides.es.md` | Spanish deck. |
+| `style.css` | Visual system: dark cinematic theme, Captain red, star, Oswald + Inter + JetBrains Mono. |
+| `global-top.vue` | Language switcher (EN / ES), base-aware and hash-preserving. |
+| `components/ClipVideo.vue` | Control-less player: appears and plays on its `v-click`, stops at the end. |
+| `components/Pic.vue` | Images with the build base prepended (works on GitHub Pages subpaths). |
+| `public/img/` | 14 film frames (channel watermark removed with `delogo`). |
+| `public/media/` | 2 film clips with audio (H.264 + AAC, 1280 × 532). |
+| `Captain-America-The-Winter-Soldier.pdf` | English PDF, 14 pages 16:9 (videos shown as stills). |
+| `Capitan-America-y-el-Soldado-del-Invierno.pdf` | Spanish PDF. |
+| `tools/capture.js` | Screenshots each slide with Playwright + Chromium (`PORT`, `OUT` env vars). |
+| `tools/make-pdf.py` | Joins the screenshots into a PDF. |
+| `tools/audit.js` | Checks that no slide overflows the 1600 × 900 canvas. |
+
+## Usage
 
 ```bash
-npm run dev         # servidor de desarrollo (http://localhost:3030)
-npm run build:pages # build para GitHub Pages (base /capitan-america-soldado-del-invierno/)
-npm run build   # build de producción en dist/
-npm run pdf     # regenera capturas + PDF
-npm run audit   # comprueba desbordes de contenido
+npm run dev         # English deck     → http://localhost:3030
+npm run dev:es      # Spanish deck     → http://localhost:3031
+npm run build:pages # builds both decks into dist/ (EN at /, ES at /es/)
+npm run pdf         # English screenshots + PDF
+npm run pdf:es      # Spanish screenshots + PDF
+npm run audit       # overflow check
 ```
 
-En presentación: `←` / `→` para navegar, `P` para las notas, `O` para la vista general, `F` para pantalla completa. En las diapositivas 9 y 10 hay que avanzar una vez para que aparezca el video con su audio.
+In presentation: `←` / `→` to navigate, `P` for notes, `O` for the overview, `F` for full screen. On slides 9 and 10 advance once so the clip appears with its audio.
 
-## Notas técnicas
+## Deployment
 
-- `canvasWidth: 1600` en el frontmatter: el lienzo es 1600 × 900 y escala a cualquier pantalla manteniendo la composición.
-- `theme: none` + CSS propio para evitar que el tema por defecto imponga tamaños de titular.
-- Los clips se recortaron con `ffmpeg -ss … -t … -vf crop=1280:532:0:94 -c:v libx264 -crf 23 -c:a aac -b:a 128k -movflags +faststart`.
-- Las capturas y el PDF fuerzan todo el contenido visible (`tools/capture.js`), así que el documento no sale con bloques ocultos.
-- Las imágenes y los fragmentos provienen de la película y se usan con fines educativos; el mérito del análisis original es de ComicsYotros Pormenores.
-- Para recortar otro momento: `ffmpeg -ss <inicio> -i origen.mp4 -t <duración> -vf "crop=1280:532:0:94" -c:v libx264 -crf 23 -c:a aac -b:a 128k -movflags +faststart public/media/nombre.mp4`.
+`.github/workflows/deploy.yml` builds both decks and publishes them with `actions/deploy-pages` on every push to `main`. Pages is set to the *GitHub Actions* source, so there is no `gh-pages` branch.
+
+## Technical notes
+
+- `canvasWidth: 1600`: the canvas is 1600 × 900 and scales to any screen keeping the composition.
+- `theme: none` plus custom CSS so the default theme doesn't impose heading sizes.
+- Images and clips come from the film and are used for educational purposes; the credit for the original analysis belongs to ComicsYotros Pormenores.
+
+---
+
+## Español
+
+Presentación bilingüe (inglés por defecto, español en `/es/`) sobre *Capitán América y el Soldado del Invierno*.
+
+- **EN:** https://zlosttk.github.io/capitan-america-soldado-del-invierno/
+- **ES:** https://zlosttk.github.io/capitan-america-soldado-del-invierno/es/
+
+El contenido sigue el análisis del video de **ComicsYotros Pormenores**, pero habla de la película. Incluye dos fragmentos con audio original (0:16–1:04 y 1:06–1:36) que se reproducen al avanzar en las diapositivas 9 y 10. Todo el contenido entra con un *fade in* de 0,9 s; solo los videos usan click. El selector EN / ES está en la parte superior central y conserva la diapositiva.
